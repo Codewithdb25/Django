@@ -1,0 +1,46 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1>Dashboard</h1>
+    
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5>Total Tasks</h5>
+                    <h2>{{ total_tasks|default:0 }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5>Completed</h5>
+                    <h2>{{ completed_tasks|default:0 }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Task Button -->
+    <a href="{% url 'tasks:task_create' %}" class="btn btn-primary mb-4">+ New Task</a>
+    
+    <!-- Tasks List -->
+    {% for task in overdue_tasks %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>{{ task.title }}</h5>
+            <p>Due: {{ task.due_date|date:"M d Y" }}</p>
+            <div>
+                <a href="{% url 'tasks:task_toggle' task.pk %}" class="btn btn-success btn-sm">Complete</a>
+                <a href="{% url 'tasks:task_delete' task.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No overdue tasks</p>
+    {% endfor %}
+</div>
+{% endblock %}
